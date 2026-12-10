@@ -13,6 +13,8 @@ import org.openqa.selenium.ie.InternetExplorerDriver;
 import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import java.time.Duration;
+
 
 import java.io.File;
 import java.io.IOException;
@@ -64,7 +66,8 @@ public class Driver {
                 break;
 
         }
-        wait = new WebDriverWait(driver, 10);
+        wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
 
     }
 
@@ -84,16 +87,25 @@ public class Driver {
     }
 
     private void starChrome() {
-        WebDriverManager.chromedriver().setup();
+
         ChromeOptions chromeOptions = new ChromeOptions();
+        chromeOptions.addArguments("--no-sandbox");
+        chromeOptions.addArguments("--disable-dev-shm-usage");
+
         boolean headless = Boolean.parseBoolean(System.getProperty("headless"));
-        chromeOptions.setHeadless(headless);
+        if (headless) {
+            chromeOptions.addArguments("--headless=new");
+        }
 
         driver = new ChromeDriver(chromeOptions);
         driver.manage().window().setSize(new Dimension(1280, 720));
     }
 
-    public static WebDriver getDriver() {
+
+
+
+
+        public static WebDriver getDriver() {
         return driver;
     }
 
